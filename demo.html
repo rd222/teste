@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Princesa 🌸</title>
+    
+    <!-- Ícone de Flor/Coração na Aba -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🌸</text></svg>">
+
+    <style>
+        /* Importando fontes mais fofas e clean */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-gradient-1: #fff0f5;
+            --bg-gradient-2: #ffe4e1;
+            --bg-gradient-3: #fdf5e6;
+            --card-glass: rgba(255, 255, 255, 0.65);
+            --card-border: rgba(255, 255, 255, 0.8);
+            --text-dark: #6b4c53;
+            --text-light: #9e7f86;
+            --accent-pink: #f48fb1;
+            --accent-hover: #f06292;
+            --shadow-soft: 0 8px 32px rgba(244, 143, 177, 0.15);
+            --girlfriend-name: "Danielle"; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* --- BARRA DE ROLAGEM FOFA --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-pink);
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif; /* Fonte mais redondinha e clean */
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            /* Fundo Animado Fantástico */
+            background: linear-gradient(-45deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3), #fff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- TELA DE BOAS VINDAS --- */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        #welcome-screen h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent-hover);
+            font-size: 4.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(240, 98, 146, 0.2);
+        }
+
+        .open-gift-btn {
+            background: linear-gradient(135deg, #f48fb1, #ffb6c1);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(244, 143, 177, 0.4);
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+        }
+
+        .open-gift-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(244, 143, 177, 0.5);
+        }
+
+        /* --- PARTICULAS FANTÁSTICAS (Magia/Brilho) --- */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            color: rgba(244, 143, 177, 0.6);
+            font-size: 1.2rem;
+            animation: float-up-magic linear infinite;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+        }
+
+        @keyframes float-up-magic {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+        }
+
+        /* --- RASTRO DO MOUSE --- */
+        .mouse-trail-sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1rem;
+            z-index: 99998;
+            animation: sparkleFade 0.8s forwards ease-out;
+            color: #ffd700;
+        }
+
+        @keyframes sparkleFade {
+            0% { opacity: 1; transform: scale(0.8) rotate(0deg); }
+            100% { opacity: 0; transform: scale(1.5) rotate(90deg) translateY(-20px); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 1.5s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: var(--accent-hover);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .girlfriend-name::before {
+            content: var(--girlfriend-name);
+        }
+
+        /* --- PLAYER CLEAN E FOFO --- */
+        .custom-player {
+            max-width: 350px;
+            margin: 0 auto 50px auto;
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 50px; /* Bem arredondado */
+            padding: 10px 15px 10px 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow-soft);
+            animation: slideDown 1.8s ease-out;
+        }
+
+        .player-cover {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; /* Círculo perfeito */
+            background: linear-gradient(135deg, #fff, #ffe4e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .song-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .song-artist {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .play-btn {
+            background: white;
+            color: var(--accent-hover);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: var(--accent-pink);
+            color: white;
+        }
+
+        /* --- CARTÃO PRINCIPAL (Efeito Vidro) --- */
+        .love-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 60px 50px;
+            margin: 0 auto;
+            max-width: 800px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            transition: transform 0.4s ease;
+        }
+
+        .love-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .love-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--accent-hover);
+            margin-bottom: 30px;
+        }
+
+        .love-message {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            text-align: center; /* Centralizado fica mais elegante e clean */
+        }
+
+        /* --- CONTADOR MINIMALISTA --- */
+        .time-together {
+            margin: 50px 0 30px 0;
+            text-align: center;
+        }
+
+        .time-together h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--accent-hover);
+            margin-bottom: 25px;
+        }
+
+        .timer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .timer-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255,255,255,0.9);
+            min-width: 90px;
+            transition: all 0.3s ease;
+        }
+
+        .timer-box:hover {
+            transform: translateY(-3px);
+            background: white;
+        }
+
+        .timer-box .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .timer-box .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* --- BOTÃO SURPRESA DELICADO --- */
+        .surprise-btn-container {
+            margin-top: 50px;
+        }
+
+        .surprise-btn {
+            background: white;
+            color: var(--accent-hover);
+            border: 2px solid var(--accent-pink);
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(244, 143, 177, 0.2);
+        }
+
+        .surprise-btn:hover {
+            background: var(--accent-pink);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(244, 143, 177, 0.4);
+        }
+
+        /* --- MENSAGEM ESPECIAL --- */
+        .special-message {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-soft);
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            border: 1px solid var(--card-border);
+        }
+
+        .special-message.show {
+            display: block;
+            animation: showMessage 1s forwards cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        @keyframes showMessage {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .special-message h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent-hover);
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+
+        /* --- GALERIA DE FOTOS CLEAN --- */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px auto;
+            max-width: 900px;
+        }
+
+        .photo-frame {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(244, 143, 177, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85); /* Fundo claro e limpo */
+            backdrop-filter: blur(15px);
+            z-index: 1000000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+            animation: fadeInLightbox 0.4s ease;
+        }
+
+        .lightbox img {
+            max-width: 85%;
+            max-height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        @keyframes fadeInLightbox {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 3.5rem; }
+            #welcome-screen h1 { font-size: 3.5rem; }
+            .love-card { padding: 40px 25px; border-radius: 20px; }
+            .timer-box { min-width: 80px; padding: 10px; }
+            .timer-box .value { font-size: 1.4rem; }
+            .special-message { padding: 30px 20px; }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position:fixed;top:20px;left:20px;z-index:1000001;
+    background:white;padding:12px 20px;border-radius:30px;text-decoration:none;
+    color:#f06292;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.1);">
+    ← Voltar aos Pacotes
+    </a>
+    
+
+    <!-- Tela de Boas-vindas Mágica -->
+    <div id="welcome-screen">
+        <h1 id="welcome-title">Oi, <span class="girlfriend-name"></span>... ✨</h1>
+        <button class="open-gift-btn" id="mainBtn" onclick="startExperience()">Descobrir Surpresa 🌸</button>
+    </div>
+
+    <!-- Fundo de partículas -->
+    <div class="particles" id="particles-container"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1>Para Minha Bochechuda Linda 💕</h1>
+            <p>Feito com todo o carinho do mundo para você.</p>
+        </header>
+
+        <!-- Player Minimalista -->
+        <div class="custom-player">
+            <div class="player-cover">🌸</div>
+            <div class="player-info">
+                <span class="song-title">Nossa Música</span>
+                <span class="song-artist">Jorge & Mateus</span>
+            </div>
+            <button class="play-btn" onclick="togglePlay()" id="playPauseBtn">🐰</button>
+            <audio id="meu-audio" loop preload="none">
+                <source src="musica.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <main class="love-card">
+            <h2>Minha Alma Gêmea ✨</h2>
+            <div class="love-message">
+                <p><span class="girlfriend-name"></span>, você é a razão do meu despertar feliz e o último pensamento antes de dormir. Desde que você chegou na minha vida, cada dia se tornou mais colorido, mais doce, mais completo.</p>
+                <br>
+                <p>Você é minha melodia favorita, meu porto seguro, minha inspiração diária. Com você descobri que o amor verdadeiro não é apenas um sentimento, é um lar, é paz, é a certeza de que encontrei minha pessoa para sempre! 💖</p>
+            </div>
+
+            <!-- Contador de Tempo -->
+            <div class="time-together">
+                <h3>Nosso Tempo Juntos</h3>
+                <div class="timer-grid">
+                    <div class="timer-box"><span class="value" id="t-years">0</span><span class="label">Anos</span></div>
+                    <div class="timer-box"><span class="value" id="t-months">0</span><span class="label">Meses</span></div>
+                    <div class="timer-box"><span class="value" id="t-days">0</span><span class="label">Dias</span></div>
+                    <div class="timer-box"><span class="value" id="t-hours">0</span><span class="label">Horas</span></div>
+                    <div class="timer-box"><span class="value" id="t-minutes">0</span><span class="label">Min</span></div>
+                    <div class="timer-box"><span class="value" id="t-seconds">0</span><span class="label">Seg</span></div>
+                </div>
+            </div>
+
+            <div class="surprise-btn-container" id="surpriseContainer">
+                <button class="surprise-btn" onclick="showSurprise()">
+                    Abrir Cartinha Especial 💌
+                </button>
+            </div>
+
+            <div class="special-message" id="specialMessage">
+                <h3>Do Fundo Do Meu Coração 🌸</h3>
+                <div class="love-message">
+                    <p><span class="girlfriend-name"></span>, às vezes eu paro para pensar em como minha vida era antes de você e percebo que faltava algo que eu nem sabia explicar. Então você chegou, e tudo começou a fazer mais sentido.</p>
+                    <br>
+                    <p>Você transformou dias comuns em lembranças especiais, trouxe paz para momentos difíceis e me mostrou que amar alguém é encontrar um lar em um abraço. O seu sorriso tem o poder de melhorar qualquer dia ruim.</p>
+                    <br>
+                    <p>Não sei o que o futuro reserva para nós, mas sei que quero viver cada capítulo ao seu lado. Quero estar presente nas suas conquistas, segurar sua mão nos momentos difíceis e criar memórias inesquecíveis.</p>
+                    <br>
+                    <p>Se eu pudesse te dar apenas uma coisa nesta vida, eu te daria a capacidade de se enxergar através dos meus olhos. Assim você entenderia o quanto é especial, linda, incrível e importante para mim.</p>
+                    <br>
+                    <p>Eu te amo mais do que as palavras conseguem expressar.</p>
+                </div>
+                <p style="text-align: center; font-weight: 700; color: var(--accent-hover); font-size: 1.4rem; margin-top: 20px; font-family: 'Dancing Script', cursive;">
+                    Minha bochechuda mais linda desse mundo! 💖
+                </p>
+            </div>
+        </main>
+
+        <section class="photo-gallery">
+            <div class="photo-frame" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/tg3TCFRK/IMG-5721.jpg" alt="Nossa Foto 1">
+            </div>
+            <div class="photo-frame" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/VNq6LXs2/IMG-20260210-WA0003.webp" alt="Nossa Foto 2">
+            </div>
+            <div class="photo-frame" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="https://i.postimg.cc/g0FjWgd9/50538ad7306013f8ed34c8d5194769cd.webp" alt="Nossa Foto 3">
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Criado com todo o amor do universo ✨</p>
+        </footer>
+    </div>
+
+    <!-- Lightbox Clean -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Foto expandida">
+    </div>
+
+    <script>
+        // Transição suave inicial
+        function startExperience() {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const audio = document.getElementById('meu-audio');
+            const btn = document.getElementById('playPauseBtn');
+            
+            audio.volume = 0.3;
+            audio.load();
+            audio.play().catch(e => console.log("Áudio bloqueado"));
+            btn.innerHTML = '⏸'; 
+            
+            welcomeScreen.style.opacity = '0';
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+            }, 1500);
+        }
+
+        // Controle do áudio
+        function togglePlay() {
+            const audio = document.getElementById('meu-audio');
+            const btn = document.getElementById('playPauseBtn');
+            
+            if (audio.paused) {
+                if (audio.readyState === 0) audio.load();
+                audio.play();
+                btn.innerHTML = '⏸'; 
+            } else {
+                audio.pause();
+                btn.innerHTML = '🐰'; 
+            }
+        }
+
+        // Rastro de "magia" do mouse
+        document.addEventListener('mousemove', function(e) {
+            if(Math.random() > 0.85) { 
+                const sparkle = document.createElement('div');
+                sparkle.innerHTML = ['✨', '🌸', '🤍'][Math.floor(Math.random() * 3)];
+                sparkle.className = 'mouse-trail-sparkle';
+                sparkle.style.left = (e.clientX - 10) + 'px';
+                sparkle.style.top = (e.clientY - 10) + 'px';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 800);
+            }
+        });
+
+        // Partículas Fantásticas de Fundo
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const elements = ['✨', '🫧', '🤍'];
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerText = elements[Math.floor(Math.random() * elements.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                container.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 15000);
+            }, 1200);
+        }
+        createParticles();
+
+        // Mostrar surpresa com chuva suave de flores/estrelas
+        function showSurprise() {
+            const message = document.getElementById('specialMessage');
+            const containerBtn = document.getElementById('surpriseContainer');
+            
+            message.classList.add('show');
+            containerBtn.style.display = 'none'; 
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const magic = document.createElement('div');
+                    magic.innerText = ['🌸', '✨', '💖'][Math.floor(Math.random() * 3)];
+                    magic.style.position = 'fixed';
+                    magic.style.left = Math.random() * 100 + 'vw';
+                    magic.style.top = '-50px';
+                    magic.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    magic.style.zIndex = '9999';
+                    magic.style.animation = `float-up-magic ${Math.random() * 2 + 2}s ease-in forwards reverse`;
+                    document.body.appendChild(magic);
+                    setTimeout(() => magic.remove(), 3000);
+                }, i * 150);
+            }
+        }
+
+        // Lightbox
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imageSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Contador de Tempo Juntos
+        function updateTimer() {
+            const startDate = new Date(2025, 11, 27, 0, 0, 0); 
+            const now = new Date();
+
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+            let hours = now.getHours() - startDate.getHours();
+            let minutes = now.getMinutes() - startDate.getMinutes();
+            let seconds = now.getSeconds() - startDate.getSeconds();
+
+            if (seconds < 0) { seconds += 60; minutes--; }
+            if (minutes < 0) { minutes += 60; hours--; }
+            if (hours < 0) { hours += 24; days--; }
+            
+            if (days < 0) {
+                let prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+                months--;
+            }
+            if (months < 0) { months += 12; years--; }
+            if (now < startDate) {
+                years = months = days = hours = minutes = seconds = 0;
+            }
+
+            document.getElementById('t-years').innerText = years;
+            document.getElementById('t-months').innerText = months;
+            document.getElementById('t-days').innerText = days;
+            document.getElementById('t-hours').innerText = hours;
+            document.getElementById('t-minutes').innerText = minutes;
+            document.getElementById('t-seconds').innerText = seconds;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
